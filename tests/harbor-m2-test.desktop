@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Harbor M2 Test
+Exec=/usr/bin/true
+Icon=application-x-executable
+Terminal=false
+Categories=Utility;

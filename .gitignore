@@ -1,0 +1,5 @@
+reference/
+schemas/gschemas.compiled
+.agents/
+.aws/
+.codex/

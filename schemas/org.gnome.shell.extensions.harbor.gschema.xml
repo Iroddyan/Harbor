@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.harbor" path="/org/gnome/shell/extensions/harbor/">
+    <key name="dev-toggle-launcher" type="as">
+      <default>['&lt;Control&gt;&lt;Alt&gt;h']</default>
+      <summary>Temporary launcher shortcut</summary>
+      <description>Toggle the Harbor launcher during development.</description>
+    </key>
+  </schema>
+</schemalist>

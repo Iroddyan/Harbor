@@ -1,0 +1,7 @@
+{
+  "uuid": "harbor@iroddyan",
+  "name": "Harbor",
+  "description": "A launcher and dock for GNOME Shell",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.harbor"
+}

@@ -1,0 +1,54 @@
+.harbor-launcher {
+    background-color: rgba(28, 30, 34, 0.96);
+    border-style: solid;
+    border-color: #4a4d52;
+    color: #f2f2f2;
+}
+
+.harbor-search-entry {
+    background-color: #34373c;
+    border-style: solid;
+    border-color: #62666d;
+    color: #f2f2f2;
+}
+
+.harbor-search-entry:focus {
+    border-color: #78aeed;
+}
+
+.harbor-app-cell {
+    border-style: solid;
+    border-color: transparent;
+    color: #f2f2f2;
+}
+
+.harbor-app-cell:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.harbor-app-cell:focus {
+    background-color: rgba(120, 174, 237, 0.16);
+    border-color: #78aeed;
+}
+
+.harbor-app-label {
+    text-align: center;
+}
+
+.harbor-page-dot {
+    background-color: transparent;
+}
+
+.harbor-page-dot-icon {
+    background-color: #777d87;
+}
+
+.harbor-page-dot:active .harbor-page-dot-icon,
+.harbor-page-dot:focus .harbor-page-dot-icon,
+.harbor-page-dot:hover .harbor-page-dot-icon {
+    background-color: #d7e8ff;
+}
+
+.harbor-grid-empty {
+    color: #b5b9c0;
+}
