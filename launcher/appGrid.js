@@ -3,6 +3,8 @@ import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
+import {roundPwaIcon} from './pwaIcon.js';
+
 import {
     APP_CELL_PADDING,
     APP_CELL_RADIUS,
@@ -29,6 +31,7 @@ export class AppGrid {
         this._onError = onError;
         this._connections = [];
         this._itemConnections = [];
+        this._iconLoads = [];
         this._apps = [];
         this._buttons = [];
         this._pages = [];
@@ -154,6 +157,9 @@ export class AppGrid {
         const iconBin = new St.Bin({x_align: Clutter.ActorAlign.CENTER});
         content.add_child(iconBin);
         iconBin.set_child(app.create_icon_texture(APP_ICON_SIZE));
+        const cancelIconLoad = roundPwaIcon(app, iconBin);
+        if (cancelIconLoad)
+            this._iconLoads.push(cancelIconLoad);
         const label = new St.Label({
             style_class: 'harbor-app-label',
             text: app.get_name(),
@@ -383,6 +389,7 @@ export class AppGrid {
     }
 
     _clearItems() {
+        this._cancelIconLoads();
         this._disconnect(this._itemConnections);
         this._buttons = [];
         this._pages = [];
@@ -393,9 +400,15 @@ export class AppGrid {
             actor.destroy();
     }
 
+    _cancelIconLoads() {
+        for (const cancel of this._iconLoads?.splice(0) ?? [])
+            cancel();
+    }
+
     destroy() {
         const actor = this.actor;
         try {
+            this._cancelIconLoads();
             this.cancelTransitions();
             this._disconnect([
                 ...(this._connections ?? []),

@@ -41,6 +41,35 @@ test('installed apps and icons are lazy, then cached across 20 close/open cycles
     assertClean(state);
 });
 
+test('grid reuse keeps icon work while rebuild and teardown cancel it before destroying cells', async () => {
+    const harness = await openLauncher(2, {
+        transformSource(filename, source) {
+            if (!filename.endsWith('/launcher/pwaIcon.js'))
+                return source;
+            return `export function roundPwaIcon(_app, bin) {
+                bin.iconLoadCancelled = false;
+                return () => {
+                    if (bin.destroyed) throw new Error('Cancelled after cell destruction');
+                    bin.iconLoadCancelled = true;
+                };
+            }`;
+        },
+    });
+    const {launcher, grid, state, makeApp} = harness;
+    const bins = () => grid._buttons.map(button => button.children[0].children[0]);
+    const original = bins();
+    launcher.close();
+    launcher.open();
+    assert.ok(original.every(bin => !bin.iconLoadCancelled));
+    state.apps.push(makeApp(2));
+    state.appSystem.emit('installed-changed');
+    assert.ok(original.every(bin => bin.iconLoadCancelled && bin.destroyed));
+    const replacement = bins();
+    launcher.destroy();
+    assert.ok(replacement.every(bin => bin.iconLoadCancelled && bin.destroyed));
+    assertClean(state);
+});
+
 test('four rows have explicit gaps and fit inside the viewport without overlapping', async () => {
     const harness = await loadHarbor({appCount: 28});
     const {state, makeApp} = harness;

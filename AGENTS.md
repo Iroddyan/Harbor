@@ -94,7 +94,7 @@ One concern per file. `extension.js` stays thin. Keep functions small. Log with 
 
 ### 6.1 Launcher window
 
-- A floating window **centered on the screen**, fixed size defined in `constants.js` (start around 900x640 and let the owner tune it).
+- A floating window **centered on the screen**, fixed size defined in `constants.js` (start around 900x640 and let the owner tune it). Starting in M5, when Harbor's dock is present, keep the launcher horizontally centered and place it a little above the dock; define the gap in `constants.js`.
 - **Top:** search entry, centered. **Beside it:** a small icon button that toggles the sort mode.
 - **Below:** the app grid, a viewport of fixed **columns x rows** per page (start at 7x4, tunable). Pages sit side by side and move horizontally.
 - **Bottom:** page dots. Dots are clickable. Hide them when there is only one page.
@@ -141,6 +141,7 @@ Two modes, switched by the icon button, persisted in GSettings (`sort-mode`: `al
 ### 6.6 Dock (milestone M5)
 
 - **Fixed, bottom-centered.** No autohide, no intellihide, no position options.
+- Keep the dock visible while the launcher is open, with the launcher a little above it. Opening the launcher must not hide or cover the dock.
 - Register it as shell chrome so maximized windows sit above it and fullscreen windows hide it (`Main.layoutManager.addChrome` with struts and fullscreen tracking; verify the option names in `layout.js`).
 - Contents: a launcher button (opens Harbor's launcher), then the user's favorites, then a separator, then running apps that are not favorites. Running apps show an indicator dot.
 - Click behavior: not running means launch it; one window means focus it; several windows means cycle through them.
@@ -201,7 +202,7 @@ Work **one milestone at a time**. When a milestone is done, **stop** and report 
 
 ### M5: Dock
 - Section 6.6. Design note first, then implementation.
-- **Done when:** the dock is fixed bottom-centered, reserves space, hides for fullscreen, favorites and running apps work, click behavior matches the spec, and the launcher button opens the launcher.
+- **Done when:** the dock is fixed bottom-centered, reserves space, hides for fullscreen, favorites and running apps work, click behavior matches the spec, and the launcher button opens the launcher a little above the dock while the dock remains visible.
 
 ### M6: Overview and Super-key takeover
 - Section 6.7. Design note first, then implementation behind the flag.

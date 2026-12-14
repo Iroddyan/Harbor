@@ -418,6 +418,8 @@ export async function loadHarbor(options = {}) {
                 return id;
             },
             should_show: () => properties.visible ?? true,
+            get_string: () => null,
+            get_icon: () => null,
         };
         return {
             state: properties.running ? 1 : 0,
@@ -465,6 +467,9 @@ export async function loadHarbor(options = {}) {
     state.parentalControlsManager = parentalControlsManager;
     const synthetic = new Map(Object.entries({
         'gi://Clutter': {default: Clutter},
+        'gi://Cogl': {default: {}},
+        'gi://GdkPixbuf': {default: {}},
+        'gi://Gio': {default: {FileIcon: class {}}},
         'gi://St': {default: {Widget: Actor, BoxLayout: Actor, Bin: Actor, Button: Actor, Label, Icon: Actor, Entry, ButtonMask: {ONE: 1, TWO: 2}}},
         'gi://GLib': {
             default: {
